@@ -1,0 +1,57 @@
+import random
+def user_choice():
+    print("\nChosse one from these:rock, paper or scissors")
+    choice=input("enter your choice:").lower()
+    while choice not in["rock","paper","scissors"]:
+        print("Invalid choice")
+        choice=input("enter your choice:").lower()
+    return choice
+def computer_choice():
+    return random.choice["rock","paper","scissors"]
+def get_winner(user,computer):
+    if user==computer:
+        return "tie!"
+    elif (user=="rock" and computer=="scissors") or \
+          (user=="paper" and computer=="rock") or \
+          (user=="scissors" and computer=="paper"):
+        return "win!"
+    else:
+        return "lose!"
+def display_result(user, computer, result):
+    print(f"\nYou chose: {user}")
+    print(f"Computer chose: {computer}")
+    if result=="tie":
+        print("It's a tie!")
+    elif result=="win":
+        print("You win!")
+    else:
+        print("You lose!")
+def play_game():
+    user_score=0
+    computer_score=0
+    round_number=1
+    print("Welcome to rock,paper,scissors game!")
+    while True:
+        print(f"\nRound {round_number}")
+        user=user_choice()
+        computer=computer_choice()
+        result=get_winner(user, computer)
+        display_result(user, computer, result)
+        
+        if result=="win":
+            user_score+=1
+        elif result=="lose":
+            computer_score+=1
+        
+        print(f"Score: You {user_score} - Computer {computer_score}")
+        
+        if user_score==3:
+            print("Congratulations! You won the game!")
+            break
+        elif computer_score==3:
+            print("Computer won the game. Better luck next time!")
+            break
+        
+        round_number+=1
+if __name__=="__main__":
+    play_game() 
